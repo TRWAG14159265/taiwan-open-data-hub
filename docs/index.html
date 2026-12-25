@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣公開資料分析入口｜Taiwan Open Data Hub</title>
+  <meta name="description" content="彙整台灣政府公開資料之互動式分析儀表板：國道車速、實價登錄、立法院議案、台電發電與碳排追蹤。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface2: #f8fafc;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.11);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface2: #1e293b;
+      --border: #263348;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 18px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 22px;
+    }
+    h1 { margin: 0; font-size: 27px; letter-spacing: -0.01em; }
+    .sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; }
+    button, input {
+      font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    button { cursor: pointer; transition: all 0.15s; }
+    button:hover { border-color: var(--accent); }
+    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    input { min-width: 220px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .tag {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface2); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .card h2 { margin: 0; font-size: 17px; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+    .source { font-size: 11.5px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .open-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 8px;
+      background: var(--accent); color: #fff; text-decoration: none;
+    }
+    .open-btn.secondary {
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border); font-weight: 500;
+    }
+    .open-btn:hover { opacity: 0.9; }
+    footer {
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 36px 16px;
+      color: var(--muted); font-size: 14px;
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>📊 台灣公開資料分析入口</h1>
+        <div class="sub">彙整政府開放資料之互動式視覺化儀表板，皆為靜態網頁、免註冊直接瀏覽</div>
+      </div>
+      <button id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="搜尋儀表板名稱或說明..." oninput="renderCards()" />
+      <button class="cat-btn active" data-cat="ALL" onclick="setCat('ALL')">全部</button>
+      <button class="cat-btn" data-cat="交通" onclick="setCat('交通')">交通</button>
+      <button class="cat-btn" data-cat="房市" onclick="setCat('房市')">房市</button>
+      <button class="cat-btn" data-cat="公共政策" onclick="setCat('公共政策')">公共政策</button>
+      <button class="cat-btn" data-cat="能源／環境" onclick="setCat('能源／環境')">能源／環境</button>
+    </div>
+
+    <div class="grid" id="cardGrid"></div>
+
+    <footer>
+      <div>資料皆源自台灣政府公開資料，僅供資訊整理與研究參考；不代表任何官方立場。</div>
+      <div>
+        <a href="https://github.com/TRWAG14159265/taiwan-open-data-hub" target="_blank" rel="noopener">GitHub 專案頁面</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        title: '北台灣國道車速分析（M05A）',
+        cat: '交通',
+        icon: '🛣️',
+        color: '#dbeafe',
+        badge: 'NLSC 地圖・358 天',
+        desc: '涵蓋基隆、新北、台北、宜蘭、桃園、新竹國道 1/3/5 號：時間區間篩選、南下/北上分離地圖、24h 曲線、星期×時段熱力圖、點擊 Top 15 門架跳出放大地圖。',
+        source: '資料來源：高速公路局 TDCS M05A、國土測繪中心 NLSC',
+        href: 'https://trwag14159265.github.io/freeway-tracker/',
+        repo: 'https://github.com/TRWAG14159265/freeway-tracker',
+      },
+      {
+        title: '北北基宜 實價登錄分析',
+        cat: '房市',
+        icon: '🏠',
+        color: '#ffedd5',
+        badge: '2012–2026・4 縣市全區',
+        desc: '台北市、新北市、基隆市、宜蘭縣全區 104 萬筆以上住宅資料：雙層縣市＋行政區多選疊圖、三種單價切換、預售溢價率與全區租金毛投報率 NLSC 地圖。',
+        source: '資料來源：內政部不動產交易實價查詢服務網（plvr.land.moi.gov.tw）',
+        href: 'https://trwag14159265.github.io/real-estate-tracker/',
+        repo: 'https://github.com/TRWAG14159265/real-estate-tracker',
+      },
+      {
+        title: '立法院第 11 屆議案檢索與政黨統計',
+        cat: '公共政策',
+        icon: '🏛️',
+        color: '#e0e7ff',
+        badge: '客觀統計・分頁檢索',
+        desc: '串接立法院開放 API：全局政黨篩選器、議案類別與審議狀態分布、相關法律提及次數 Top 12、即時關鍵字檢索與 PDF 原文連結（純客觀計數，無主觀評分）。',
+        source: '資料來源：立法院開放資料 API（v2.ly.govapi.tw）',
+        href: 'https://trwag14159265.github.io/ly-bill-tracker/',
+        repo: 'https://github.com/TRWAG14159265/ly-bill-tracker',
+      },
+      {
+        title: '台電發電與碳排互動儀表板',
+        cat: '能源／環境',
+        icon: '⚡',
+        color: '#fef3c7',
+        badge: '每 5 分鐘追蹤・歷史 92 天',
+        desc: '追蹤台電各機組發電占比、每日發電量估算與生命週期碳排強度變化，並收錄台電自有機組 92 天歷史趨勢資料，自動同步至 GitHub Pages。',
+        source: '資料來源：台灣電力公司開放資料（service.taipower.com.tw）',
+        href: 'https://trwag14159265.github.io/taipower-tracker/',
+        repo: 'https://github.com/TRWAG14159265/taipower-tracker',
+      },
+    ];
+
+    let curCat = 'ALL';
+
+    (function initTheme() {
+      const saved = localStorage.getItem('tw_open_data_hub_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+      updateThemeBtn();
+    })();
+
+    function toggleTheme() {
+      const nxt = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', nxt);
+      localStorage.setItem('tw_open_data_hub_theme', nxt);
+      updateThemeBtn();
+    }
+
+    function updateThemeBtn() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+    }
+
+    function setCat(cat) {
+      curCat = cat;
+      document.querySelectorAll('.cat-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === cat));
+      renderCards();
+    }
+
+    function renderCards() {
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = ITEMS.filter((it) => {
+        if (curCat !== 'ALL' && it.cat !== curCat) return false;
+        if (kw && !(it.title + ' ' + it.desc + ' ' + it.badge + ' ' + it.source).toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      if (!filtered.length) {
+        document.getElementById('cardGrid').innerHTML = '<div class="empty">找不到符合條件的儀表板，請試試其他關鍵字或分類。</div>';
+        return;
+      }
+      document.getElementById('cardGrid').innerHTML = filtered.map((it) => `
+        <article class="card">
+          <div class="card-top">
+            <div class="icon" style="background:${it.color}">${it.icon}</div>
+            <span class="tag">${it.badge}</span>
+          </div>
+          <h2>${it.title}</h2>
+          <p>${it.desc}</p>
+          <div class="source">${it.source}</div>
+          <div class="actions">
+            <a class="open-btn" href="${it.href}" target="_blank" rel="noopener">開啟網站 →</a>
+            <a class="open-btn secondary" href="${it.repo}" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>

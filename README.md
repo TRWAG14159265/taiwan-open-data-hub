@@ -1,0 +1,22 @@
+# 台灣公開資料分析入口（Taiwan Open Data Hub）
+
+彙整多個以**台灣政府公開資料**製作的互動式分析儀表板，透過 GitHub Pages 提供免註冊、直接瀏覽的統一入口。
+
+👉 **入口網站**：https://trwag14159265.github.io/taiwan-open-data-hub/
+
+## 收錄專案
+
+| 分類 | 專案 | 互動網站 | 程式碼 | 資料來源 |
+|---|---|---|---|---|
+| 交通 | 🛣️ 北台灣國道車速分析（M05A） | [開啟](https://trwag14159265.github.io/freeway-tracker/) | [Repo](https://github.com/TRWAG14159265/freeway-tracker) | 高公局 TDCS M05A、NLSC |
+| 房市 | 🏠 北北基宜 實價登錄分析（2012–2026） | [開啟](https://trwag14159265.github.io/real-estate-tracker/) | [Repo](https://github.com/TRWAG14159265/real-estate-tracker) | 內政部實價登錄 |
+| 公共政策 | 🏛️ 立法院第 11 屆議案檢索與政黨統計 | [開啟](https://trwag14159265.github.io/ly-bill-tracker/) | [Repo](https://github.com/TRWAG14159265/ly-bill-tracker) | 立法院開放資料 API |
+| 能源／環境 | ⚡ 台電發電與碳排互動儀表板 | [開啟](https://trwag14159265.github.io/taipower-tracker/) | [Repo](https://github.com/TRWAG14159265/taipower-tracker) | 台灣電力公司開放資料 |
+
+## 新增專案方式
+
+編輯 [`docs/index.html`](docs/index.html) 中的 `ITEMS` 陣列，加上新專案的 `title`、`cat`、`href`、`repo` 等欄位後推送到 `main`，GitHub Pages 會自動更新。
+
+## 聲明
+
+本站所有資料皆來自台灣政府公開資料平台，僅供資訊整理、視覺化與研究參考，不代表任何官方或政黨立場。
