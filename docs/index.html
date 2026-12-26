@@ -122,6 +122,7 @@
       <button class="cat-btn active" data-cat="ALL" onclick="setCat('ALL')">全部</button>
       <button class="cat-btn" data-cat="交通" onclick="setCat('交通')">交通</button>
       <button class="cat-btn" data-cat="房市" onclick="setCat('房市')">房市</button>
+      <button class="cat-btn" data-cat="人口／社會" onclick="setCat('人口／社會')">人口／社會</button>
       <button class="cat-btn" data-cat="公共政策" onclick="setCat('公共政策')">公共政策</button>
       <button class="cat-btn" data-cat="能源／環境" onclick="setCat('能源／環境')">能源／環境</button>
     </div>
@@ -148,6 +149,28 @@
         source: '資料來源：高速公路局 TDCS M05A、國土測繪中心 NLSC',
         href: 'https://trwag14159265.github.io/freeway-tracker/',
         repo: 'https://github.com/TRWAG14159265/freeway-tracker',
+      },
+      {
+        title: '北北基宜桃 易肇事路口熱點地圖',
+        cat: '交通',
+        icon: '🚨',
+        color: '#fee2e2',
+        badge: '2018–2026・111 萬筆',
+        desc: '內政部警政署 A1（深紅）／A2（藍）雙層切換：聚合圓點⇄熱力圖、年月區間篩選、自動排除官方預設座標異常點、鄉鎮區篩選與 Top 20 路口定位＋Google Maps 街景連結。',
+        source: '資料來源：內政部警政署 道路交通事故資料（data.gov.tw）',
+        href: 'https://trwag14159265.github.io/traffic-accident-map/',
+        repo: 'https://github.com/TRWAG14159265/traffic-accident-map',
+      },
+      {
+        title: '北北基宜桃 人口與社會變遷',
+        cat: '人口／社會',
+        icon: '👥',
+        color: '#fce7f3',
+        badge: '73 區・逐月追蹤',
+        desc: '串接內政部戶政司 OpenData API（ODRP014/060/011）：總人口、高齡化指數、65 歲以上占比、近 12 月淨遷入／自然增加 NLSC 地圖與最多 5 區逐月曲線疊圖。',
+        source: '資料來源：內政部戶政司 OpenData API',
+        href: 'https://trwag14159265.github.io/pop-tracker/',
+        repo: 'https://github.com/TRWAG14159265/pop-tracker',
       },
       {
         title: '北北基宜桃 實價登錄分析',
