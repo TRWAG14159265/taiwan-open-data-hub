@@ -16,6 +16,7 @@
 | 人口／社會 | 👥 北北基宜桃 人口與社會變遷 | [開啟](https://trwag14159265.github.io/pop-tracker/) | [Repo](https://github.com/TRWAG14159265/pop-tracker) | 內政部戶政司 OpenData API |
 | 公共政策 | 🏛️ 立法院第 11 屆議案檢索與政黨統計 | [開啟](https://trwag14159265.github.io/ly-bill-tracker/) | [Repo](https://github.com/TRWAG14159265/ly-bill-tracker) | 立法院開放資料 API |
 | 能源／環境 | ⚡ 台電發電與碳排互動儀表板 | [開啟](https://trwag14159265.github.io/taipower-tracker/) | [Repo](https://github.com/TRWAG14159265/taipower-tracker) | 台灣電力公司開放資料 |
+| 金融／總經 | 💹 台美股・匯・債・利率 總經分析 | [開啟](https://trwag14159265.github.io/macro-market-hub/) | [Repo](https://github.com/TRWAG14159265/macro-market-hub) | Yahoo Finance、美國財政部、FRED、TWSE |
 
 ## 新增專案方式
 
